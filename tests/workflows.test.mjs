@@ -66,3 +66,13 @@ for (const { file, raw } of workflows) {
     }
   });
 }
+
+test('scheduled publisher returns its composed preview as the last step', () => {
+  const publisher = workflows.find(({ file }) => file === 'auto-social-publisher.json');
+  const { nodes, connections } = JSON.parse(publisher.raw);
+  const schedule = nodes.find((node) => node.type === 'n8n-nodes-base.scheduleTrigger');
+  const brief = connections[schedule.name].main[0][0].node;
+  const compose = connections[brief].main[0][0].node;
+  assert.equal(compose, 'Compose Demo Post');
+  assert.equal(connections[compose]?.main?.flat().length ?? 0, 0);
+});

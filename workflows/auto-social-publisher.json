@@ -62,20 +62,6 @@
         680,
         300
       ]
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ $json }}"
-      },
-      "id": "demo-output",
-      "name": "Demo Output",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        900,
-        300
-      ]
     }
   ],
   "connections": {
@@ -95,17 +81,6 @@
         [
           {
             "node": "Compose Demo Post",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Compose Demo Post": {
-      "main": [
-        [
-          {
-            "node": "Demo Output",
             "type": "main",
             "index": 0
           }

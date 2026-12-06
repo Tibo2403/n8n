@@ -2,9 +2,7 @@
 
 ## Import workflows
 
-1. Export workflows from an n8n instance into `workflows/`.
-2. Copy `.env.example` to `.env` and fill in the required credentials.
-3. Import a workflow:
+On a self-hosted instance, use the n8n CLI where the instance stores its workflow data. The three demo exports use built-in nodes and sample data. From the repository root, import the publisher with the following command.
 
 ```bash
 n8n import:workflow --input=workflows/auto-social-publisher.json
@@ -16,13 +14,18 @@ Run the repository validation before committing workflow changes:
 
 ```bash
 node scripts/validate-workflows.mjs
+node --test tests/workflows.test.mjs
 ```
 
-## Backup workflows
+## Back up workflows
+
+Choose a writable backup directory outside the checkout. Backup mode writes one JSON file per workflow. Review exported data before sharing it.
 
 ```bash
-n8n export:workflow --all --output=workflows/
+n8n export:workflow --backup --output=../n8n-workflow-backup/
 ```
+
+See the [n8n CLI reference](https://docs.n8n.io/hosting/cli-commands/) for import and export options.
 
 ## Operational checklist
 
