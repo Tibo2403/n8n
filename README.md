@@ -1,8 +1,8 @@
-# n8n Auto Social Publisher
+# n8n social content workflows
 
 [![Validate Workflows](https://github.com/Tibo2403/n8n/actions/workflows/validate-workflows.yml/badge.svg)](https://github.com/Tibo2403/n8n/actions/workflows/validate-workflows.yml)
 
-Three n8n examples show how to prepare a social post, flag a draft for review and summarize a week of content. Each produces sample data in the execution view. You can try all three without credentials or a social media account.
+Import one of these three workflows to try drafting, approval or weekly reporting in n8n. Each writes sample data to the execution view. Manual runs need no credentials and leave your social accounts untouched.
 
 | Workflow | Schedule when activated | Output to inspect |
 | --- | --- | --- |
